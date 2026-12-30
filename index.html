@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11131a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mes Dates">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Mes Dates</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0e1016;--panel:#171a23;--panel2:#202431;--line:#2b3040;--muted:#9ba3b7;--text:#f4f5fa;--accent:#c5a6ff;--accent2:#8f70d6;--good:#8bd8b0;--warn:#ffd28a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b1b2b 0,#0e1016 48%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    .wrap{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 18px calc(34px + env(safe-area-inset-bottom))}
+    header{padding:27px 2px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+    h1{font-size:30px;letter-spacing:-.04em;margin:5px 0 0}.sub{color:var(--muted);font-size:13px;margin-top:6px}
+    .pill{border:1px solid var(--line);border-radius:999px;padding:8px 11px;color:var(--muted);font-size:12px}
+    .hero{background:linear-gradient(135deg,#28243a,#1a1e2b 72%);border:1px solid #3b3450;border-radius:22px;padding:20px;margin:8px 0 19px}
+    .hero small{color:#c6b5e8}.hero strong{display:block;font-size:25px;margin:5px 0}.hero p{margin:0;color:#b8bdcc;font-size:13px;line-height:1.45}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 20px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.stat b{display:block;font-size:21px}.stat span{color:var(--muted);font-size:11px}
+    .tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 14px}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:9px 13px;font-size:13px}.tab.active{background:var(--accent);border-color:var(--accent);color:#171321;font-weight:700}
+    .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}.sectionhead h2{font-size:18px;margin:0}.muted{color:var(--muted)}
+    .btn{border:0;border-radius:12px;padding:11px 14px;background:var(--accent);color:#171321;font-weight:700;font-size:13px;cursor:pointer}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.danger{background:#482a35;color:#ffdce4}
+    .cards{display:grid;gap:9px}.item{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.datebox{width:48px;min-width:48px;height:52px;border-radius:12px;background:#28243a;display:grid;place-content:center;text-align:center}.datebox b{font-size:18px;line-height:1.05}.datebox span{font-size:9px;color:#c7b5ea;text-transform:uppercase;letter-spacing:.08em}.itemmain{min-width:0;flex:1}.itemmain b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.itemmain small{color:var(--muted);font-size:12px}.tag{font-size:10px;color:var(--good);border:1px solid #355545;padding:5px 7px;border-radius:999px}
+    .empty{padding:28px 16px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:13px;line-height:1.5}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.panel h3{margin:0 0 12px;font-size:15px}
+    label{display:block;font-size:12px;color:var(--muted);margin:11px 0 6px}input,select{width:100%;background:#10131b;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:12px;font:inherit;font-size:14px}input:focus,select:focus{outline:2px solid #8066b6}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.hide{display:none!important}
+    .toolbar{display:flex;gap:8px;margin-bottom:12px}.toolbar input{flex:1}.iconbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 10px}
+    footer{text-align:center;color:#747d92;font-size:10px;margin:26px 0 0}
+    @media(min-width:620px){.cards{grid-template-columns:1fr 1fr}.item{min-width:0}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="eyebrow">Ton calendrier personnel</div><h1>Mes Dates</h1><div class="sub" id="todayLine"></div></div>
+    <div class="pill" id="countPill">0 dates</div>
+  </header>
+  <section class="hero">
+    <small>À ne pas oublier</small>
+    <strong id="nextTitle">Aucune date enregistrée</strong>
+    <p id="nextDesc">Ajoute les anniversaires et les événements qui comptent pour toi.</p>
+  </section>
+  <div class="stats">
+    <div class="stat"><b id="birthdayCount">0</b><span>Anniversaires</span></div>
+    <div class="stat"><b id="eventCount">0</b><span>Événements</span></div>
+    <div class="stat"><b id="soonCount">0</b><span>Dans les 30 jours</span></div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="upcoming">À venir</button>
+    <button class="tab" data-tab="birthdays">Anniversaires</button>
+    <button class="tab" data-tab="events">Événements</button>
+    <button class="tab" data-tab="settings">Réglages & sauvegarde</button>
+  </nav>
+
+  <main>
+    <section id="view-upcoming">
+      <div class="sectionhead"><h2>Prochaines dates</h2><button class="btn" id="addBtn">＋ Ajouter</button></div>
+      <div class="toolbar"><input id="search" placeholder="Rechercher une personne ou un événement…" aria-label="Rechercher"><button class="iconbtn" id="clearSearch">×</button></div>
+      <div id="upcomingList" class="cards"></div>
+    </section>
+    <section id="view-birthdays" class="hide">
+      <div class="sectionhead"><h2>Anniversaires</h2><button class="btn" id="addBirthdayBtn">＋ Ajouter</button></div>
+      <div id="birthdayList" class="cards"></div>
+    </section>
+    <section id="view-events" class="hide">
+      <div class="sectionhead"><h2>Événements</h2><button class="btn" id="addEventBtn">＋ Ajouter</button></div>
+      <div id="eventsList" class="cards"></div>
+    </section>
+    <section id="view-settings" class="hide">
+      <div class="panel">
+        <h3>Notifications</h3>
+        <p class="hint">Les notifications web iOS nécessitent d'ajouter cette application à l'écran d'accueil, puis d'autoriser les notifications. Cette première version vérifie les rappels lorsque l'application est ouverte : elle ne garantit pas les alertes en arrière-plan lorsque l'app est fermée.</p>
+        <div class="actions"><button class="btn" id="notifyBtn">Activer les notifications</button><button class="btn secondary" id="testNotify">Tester</button></div>
+        <p class="hint" id="notifyStatus"></p>
+      </div>
+      <div class="panel">
+        <h3>Sauvegarde de tes données</h3>
+        <p class="hint">Tes dates sont stockées dans ce navigateur sur cet appareil. Exporte régulièrement une sauvegarde JSON et conserve-la dans Fichiers ou iCloud Drive. L'import remplace les données actuelles après confirmation.</p>
+        <div class="actions"><button class="btn" id="exportBtn">Exporter une sauvegarde</button><button class="btn secondary" id="importBtn">Importer une sauvegarde</button><input id="importFile" type="file" accept="application/json,.json" class="hide"></div>
+      </div>
+      <div class="panel">
+        <h3>Importer un calendrier (.ics)</h3>
+        <p class="hint">Tu peux importer un fichier calendrier contenant des événements. Les anniversaires de Snapchat ne sont importables que s'ils figurent dans le fichier exporté.</p>
+        <div class="actions"><button class="btn secondary" id="icsBtn">Choisir un fichier .ics</button><input id="icsFile" type="file" accept=".ics,text/calendar" class="hide"></div>
+      </div>
+      <div class="panel">
+        <h3>Installation sur iPhone</h3>
+        <p class="hint">Dans Safari : bouton Partager → « Sur l'écran d'accueil » → Ajouter. Ouvre ensuite l'icône Mes Dates et active les notifications depuis les réglages de l'application.</p>
+      </div>
+      <div class="panel">
+        <h3>Zone de réinitialisation</h3>
+        <p class="hint">Supprime définitivement les dates enregistrées dans ce navigateur.</p>
+        <button class="btn danger" id="resetBtn">Effacer toutes les données</button>
+      </div>
+    </section>
+  </main>
+  <footer>Mes Dates · Version personnelle 1.0 · Données conservées localement</footer>
+</div>
+
+<dialog id="editDialog" style="border:1px solid var(--line);border-radius:20px;background:#171a23;color:var(--text);width:min(92vw,480px);padding:20px">
+  <form id="editForm">
+    <h2 id="dialogTitle" style="margin:0 0 12px;font-size:20px">Ajouter une date</h2>
+    <input type="hidden" id="editId">
+    <label for="kind">Type</label><select id="kind"><option value="birthday">Anniversaire</option><option value="event">Événement</option></select>
+    <label for="name">Nom / intitulé</label><input id="name" required maxlength="70" placeholder="Ex. Anniversaire de Julie">
+    <div class="grid2"><div><label for="date">Date</label><input id="date" type="date" required></div><div id="yearWrap"><label for="birthYear">Année de naissance (facultative)</label><input id="birthYear" type="number" min="1900" max="2200" placeholder="2000"></div></div>
+    <label for="note">Note (facultative)</label><input id="note" maxlength="120" placeholder="Idée cadeau, lieu…">
+    <label for="remind">Rappel</label><select id="remind"><option value="30,7,1,0">1 mois, 1 semaine, veille et jour J</option><option value="7,1,0">1 semaine, veille et jour J</option><option value="1,0">Veille et jour J</option><option value="0">Jour J uniquement</option><option value="none">Aucun</option></select>
+    <div class="actions"><button class="btn" type="submit">Enregistrer</button><button class="btn secondary" type="button" id="cancelBtn">Annuler</button><button class="btn danger hide" type="button" id="deleteBtn">Supprimer</button></div>
+  </form>
+</dialog>
+<script>
+const KEY='mes-dates-v1';
+let entries=load();
+let activeTab='upcoming';
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()}
+function today(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function parseDate(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function nextDate(e){const src=parseDate(e.date), now=today();let y=now.getFullYear();let d=new Date(y,src.getMonth(),src.getDate());if(d<now)d=new Date(y+1,src.getMonth(),src.getDate());return d}
+function daysUntil(e){return Math.round((nextDate(e)-today())/86400000)}
+function fmt(d){return new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long'}).format(d)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sortList(list){return [...list].sort((a,b)=>daysUntil(a)-daysUntil(b))}
+function itemHTML(e){const d=nextDate(e),days=daysUntil(e),date=parseDate(e.date);const label=e.kind==='birthday'?'Anniversaire':'Événement';const age=e.kind==='birthday'&&e.birthYear?` · ${d.getFullYear()-Number(e.birthYear)} ans` : '';return `<article class="item"><div class="datebox"><b>${String(d.getDate()).padStart(2,'0')}</b><span>${new Intl.DateTimeFormat('fr-FR',{month:'short'}).format(d).replace('.','')}</span></div><div class="itemmain"><b>${esc(e.name)}</b><small>${label}${age} · ${days===0?"Aujourd'hui":days===1?"Demain":`Dans ${days} jours`}${e.note?' · '+esc(e.note):''}</small></div><span class="tag">${days===0?'Aujourd’hui':days+' j'}</span><button class="iconbtn" aria-label="Modifier" onclick="editEntry('${e.id}')">✎</button></article>`}
+function renderList(id,list){$(id).innerHTML=list.length?list.map(itemHTML).join(''):'<div class="empty">Rien à afficher pour le moment.<br>Ajoute une date importante pour commencer.</div>'}
+function render(){
+ const sorted=sortList(entries),birth=sorted.filter(e=>e.kind==='birthday'),events=sorted.filter(e=>e.kind==='event');
+ $('todayLine').textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+ $('countPill').textContent=entries.length+' date'+(entries.length>1?'s':'');
+ $('birthdayCount').textContent=birth.length;$('eventCount').textContent=events.length;$('soonCount').textContent=sorted.filter(e=>daysUntil(e)<=30).length;
+ if(sorted.length){const e=sorted[0],d=daysUntil(e);$('nextTitle').textContent=e.name;$('nextDesc').textContent=(d===0?"C'est aujourd'hui !":d===1?'C’est demain.':`Dans ${d} jours · ${fmt(nextDate(e))}`)+(e.kind==='birthday'?' · Anniversaire':' · Événement')}else{$('nextTitle').textContent='Aucune date enregistrée';$('nextDesc').textContent='Ajoute les anniversaires et les événements qui comptent pour toi.'}
+ const q=$('search').value.toLowerCase();renderList('upcomingList',sorted.filter(e=>e.name.toLowerCase().includes(q)||String(e.note||'').toLowerCase().includes(q)));
+ renderList('birthdayList',birth);renderList('eventsList',events);
+}
+function showTab(tab){activeTab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['upcoming','birthdays','events','settings'].forEach(t=>$('view-'+t).classList.toggle('hide',t!==tab));}
+function openDialog(kind='birthday',entry=null){$('editForm').reset();$('editId').value=entry?.id||'';$('kind').value=entry?.kind||kind;$('name').value=entry?.name||'';$('date').value=entry?.date||'';$('birthYear').value=entry?.birthYear||'';$('note').value=entry?.note||'';$('remind').value=entry?.remind||'30,7,1,0';$('dialogTitle').textContent=entry?'Modifier la date':'Ajouter une date';$('deleteBtn').classList.toggle('hide',!entry);$('yearWrap').classList.toggle('hide',$('kind').value!=='birthday');$('editDialog').showModal()}
+function editEntry(id){const e=entries.find(x=>x.id===id);if(e)openDialog(e.kind,e)}
+window.editEntry=editEntry;
+$('kind').addEventListener('change',()=>$('yearWrap').classList.toggle('hide',$('kind').value!=='birthday'));
+$('editForm').addEventListener('submit',ev=>{ev.preventDefault();const id=$('editId').value;const e={id:id||uid(),kind:$('kind').value,name:$('name').value.trim(),date:$('date').value,birthYear:$('kind').value==='birthday'&&$('birthYear').value?Number($('birthYear').value):null,note:$('note').value.trim(),remind:$('remind').value};if(!e.name||!e.date)return;const i=entries.findIndex(x=>x.id===id);if(i>=0)entries[i]=e;else entries.push(e);$('editDialog').close();save()});
+$('cancelBtn').onclick=()=>$('editDialog').close();
+$('deleteBtn').onclick=()=>{const id=$('editId').value;if(confirm('Supprimer cette date ?')){entries=entries.filter(e=>e.id!==id);$('editDialog').close();save()}};
+$('addBtn').onclick=()=>openDialog();$('addBirthdayBtn').onclick=()=>openDialog('birthday');$('addEventBtn').onclick=()=>openDialog('event');
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('search').oninput=render;$('clearSearch').onclick=()=>{$('search').value='';render()};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Mes Dates',version:1,exportedAt:new Date().toISOString(),entries},null,2)],{type:'application/json'});download(blob,'mes-dates-sauvegarde.json')};
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());const arr=Array.isArray(obj)?obj:obj.entries;if(!Array.isArray(arr)||!confirm('Remplacer les dates actuelles par '+arr.length+' entrée(s) ?'))return;entries=arr.filter(e=>e.name&&e.date&&['birthday','event'].includes(e.kind));save();alert('Importation terminée.')}catch{alert('Fichier invalide.')}ev.target.value=''};
+$('resetBtn').onclick=()=>{if(confirm('Effacer définitivement toutes les dates de cet appareil ?')){entries=[];save()}};
+$('icsBtn').onclick=()=>$('icsFile').click();
+$('icsFile').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;const raw=await f.text();const blocks=raw.replace(/\r\n[ \t]/g,'').split('BEGIN:VEVENT').slice(1);let n=0;for(const b of blocks){const title=(b.match(/SUMMARY(?:;[^:]*)?:(.*)/)||[])[1];const dt=(b.match(/DTSTART(?:;[^:]*)?:(\d{8})/)||[])[1];if(!title||!dt)continue;const date=dt.slice(0,4)+'-'+dt.slice(4,6)+'-'+dt.slice(6,8);entries.push({id:uid(),kind:'event',name:title,date,birthYear:null,note:'Importé du calendrier',remind:'7,1,0'});n++}save();alert(n+' événement(s) importé(s).');ev.target.value=''};
+function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;const sent=JSON.parse(localStorage.getItem('mes-dates-sent')||'{}');const now=today();for(const e of entries){if(e.remind==='none')continue;const ds=e.remind.split(',').map(Number);for(const n of ds){if(daysUntil(e)!==n)continue;const key=e.id+'-'+new Date().getFullYear()+'-'+n;if(sent[key])continue;new Notification(n===0?'Aujourd’hui : '+e.name:`Dans ${n} jour(s) : ${e.name}`,{body:e.kind==='birthday'?'Un anniversaire à ne pas oublier.':'Un événement approche.',icon:'icon.svg'});sent[key]=true}}localStorage.setItem('mes-dates-sent',JSON.stringify(sent))}
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('Notifications non prises en charge par ce navigateur.');return}const p=await Notification.requestPermission();$('notifyStatus').textContent=p==='granted'?'Notifications autorisées. Garde à l’esprit que les rappels sont vérifiés lorsque l’application est ouverte.':'Autorisation non accordée.';checkReminders()};
+$('testNotify').onclick=()=>{if('Notification'in window&&Notification.permission==='granted')new Notification('Mes Dates',{body:'Les notifications fonctionnent !'});else alert('Active d’abord les notifications.')};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();checkReminders();setInterval(checkReminders,60000);
+</script>
+</body>
+</html>
