@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#6b6660"/><stop offset=".52" stop-color="#393638"/><stop offset="1" stop-color="#171619"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#29272a"/><stop offset="1" stop-color="#09090c"/></linearGradient>
+ <radialGradient id="spot"><stop stop-color="#eee2c4" stop-opacity=".85"/><stop offset=".45" stop-color="#b8b2a1" stop-opacity=".24"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ <linearGradient id="tablecloth" x2="0" y2="1"><stop stop-color="#77736b"/><stop offset="1" stop-color="#29282a"/></linearGradient>
+ <pattern id="checks" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="#17171a"/><rect width="50" height="50" fill="#b9b7ac"/><rect x="50" y="50" width="50" height="50" fill="#b9b7ac"/></pattern>
+ <pattern id="grime" width="160" height="130" patternUnits="userSpaceOnUse"><path d="M8 0l-4 60 8 15-6 55M78 0l-9 37 7 28-5 65M130 0l4 55-8 25 6 50" fill="none" stroke="#111" stroke-opacity=".22" stroke-width="8"/><circle cx="35" cy="27" r="3" fill="#d0c8b6" opacity=".22"/><circle cx="115" cy="92" r="5" fill="#090909" opacity=".4"/></pattern>
+ <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1200" height="900" fill="#07080a"/>
+<path d="M0 0H1200V575L600 690 0 575Z" fill="url(#wall)"/>
+<path d="M0 0H1200V575L600 690 0 575Z" fill="url(#grime)" opacity=".8"/>
+<path d="M0 440L1200 440 1200 505 600 610 0 505Z" fill="#1a191b" stroke="#71685e" stroke-width="8"/>
+<path d="M0 462L1200 462 1200 480 600 585 0 480Z" fill="url(#checks)" opacity=".95"/>
+<path d="M0 575L600 690 1200 575V900H0Z" fill="url(#floor)"/>
+<path d="M0 575L600 690 1200 575V900H0Z" fill="url(#checks)" opacity=".92"/>
+<path d="M0 575L600 690 1200 575" fill="none" stroke="#09090a" stroke-width="18"/>
+<!-- left banquet table -->
+<path d="M0 480L335 510 500 690 0 740Z" fill="#08090b" opacity=".75"/>
+<path d="M0 400L310 425 480 570 0 605Z" fill="url(#tablecloth)" stroke="#171719" stroke-width="16"/>
+<path d="M0 418L306 443 454 566" fill="none" stroke="#b2aa96" stroke-opacity=".24" stroke-width="6"/>
+<path d="M55 600L80 840M410 590L450 850" stroke="#0a0a0c" stroke-width="28"/>
+<!-- far tables -->
+<path d="M785 470L1160 430 1200 515 820 560Z" fill="#111114" stroke="#6b665f" stroke-width="10"/>
+<path d="M800 460L1160 420 1200 490 840 535Z" fill="#55514c"/>
+<path d="M850 540L850 740M1120 520L1130 700" stroke="#0b0b0d" stroke-width="24"/>
+<!-- party wall illustrations -->
+<g opacity=".9" stroke="#211d1a" stroke-width="5">
+ <path d="M220 130Q280 80 350 140L350 330H220Z" fill="#d4c9ac" transform="rotate(-4 280 230)"/>
+ <path d="M390 90Q460 60 520 100L520 310H390Z" fill="#b9c3bd" transform="rotate(3 455 200)"/>
+ <path d="M550 120Q620 75 690 125L690 330H550Z" fill="#d5c49e" transform="rotate(-2 620 220)"/>
+ <path d="M750 90Q820 65 875 110L875 310H750Z" fill="#c6b89a" transform="rotate(4 810 200)"/>
+</g>
+<g fill="#282326" font-family="Georgia" font-weight="bold" text-anchor="middle">
+ <text x="285" y="175" font-size="24">HAPPY</text><text x="285" y="205" font-size="26">BIRTHDAY</text>
+ <text x="455" y="155" font-size="22">MY FUN</text><text x="455" y="185" font-size="22">DAY!</text>
+ <text x="620" y="180" font-size="24">LET'S</text><text x="620" y="210" font-size="24">PARTY</text>
+ <text x="810" y="160" font-size="21">BE HAPPY</text>
+</g>
+<!-- crude children's drawings -->
+<g stroke="#39302a" stroke-width="8" fill="none" stroke-linecap="round">
+ <circle cx="280" cy="260" r="35"/><circle cx="268" cy="255" r="4" fill="#272323"/><circle cx="292" cy="255" r="4" fill="#272323"/><path d="M265 278q15 15 30 0"/>
+ <circle cx="455" cy="245" r="30"/><path d="M435 237h10m20 0h10m-32 25q12 10 24 0"/>
+ <circle cx="620" cy="270" r="35"/><path d="M600 260h10m20 0h10m-35 22q15 18 30 0"/>
+ <circle cx="810" cy="245" r="30"/><path d="M790 235h10m20 0h10m-28 25q10 10 20 0"/>
+</g>
+<!-- balloons -->
+<g stroke="#151419" stroke-width="5">
+ <path d="M90 180Q35 105 85 48Q145 5 175 70Q205 140 130 185Z" fill="#a33a32"/>
+ <path d="M165 175Q130 95 190 45Q255 12 275 85Q288 145 210 185Z" fill="#354a58"/>
+ <path d="M230 190Q190 115 250 75Q315 40 335 115Q340 165 275 200Z" fill="#a18b58"/>
+ <path d="M130 180Q145 250 185 300M210 180Q205 250 185 300M275 195Q235 260 185 300" fill="none" stroke="#9b9180" stroke-width="3"/>
+</g>
+<!-- stage curtain -->
+<path d="M440 280Q600 245 770 280V425Q610 395 440 425Z" fill="#29131a" stroke="#0b0a0c" stroke-width="18"/>
+<path d="M450 285V420M480 280V415M520 275V410M560 270V405M610 270V400M660 272V405M710 278V412M750 285V420" stroke="#6b2932" stroke-width="15" opacity=".8"/>
+<!-- animatronic cardboard standees -->
+<g stroke="#171619" stroke-width="11" stroke-linejoin="round">
+ <g transform="translate(520 300)"><ellipse cx="0" cy="0" rx="43" ry="50" fill="#766044"/><circle cx="-16" cy="-7" r="8" fill="#e2d6ad"/><circle cx="16" cy="-7" r="8" fill="#e2d6ad"/><circle cx="-16" cy="-7" r="3"/><circle cx="16" cy="-7" r="3"/><path d="M-23 23q23 22 46 0" fill="#231719"/><path d="M-28 45L-45 150H45L28 45" fill="#795d3d"/><path d="M-45 80L-80 120M45 80L80 120" stroke-width="18"/></g>
+ <g transform="translate(680 310)"><ellipse cx="0" cy="0" rx="37" ry="45" fill="#b5a56a"/><path d="M-25 -10q25 -25 50 0" fill="none"/><circle cx="-13" cy="-4" r="6" fill="#e7dfc8"/><circle cx="13" cy="-4" r="6" fill="#e7dfc8"/><path d="M-17 20h34l-8 18h-18Z" fill="#211719"/><path d="M-28 45L-40 145H40L28 45" fill="#b5a56a"/></g>
+</g>
+<!-- spotlight -->
+<ellipse cx="610" cy="470" rx="510" ry="390" fill="url(#spot)"/>
+<rect width="1200" height="900" fill="#030407" opacity=".24"/>
+<path d="M0 0H1200V900H0Z" fill="none" stroke="#000" stroke-width="90" opacity=".72"/>
+</svg>
