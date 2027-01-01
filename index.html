@@ -211,9 +211,21 @@
     .back-button{box-shadow:0 4px 18px #0009}
     @media(max-width:520px){.room-set{background-position:center center}.room-set:before{background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 20%,rgba(0,0,0,.12) 55%,rgba(0,0,0,.76)),radial-gradient(ellipse at 50% 48%,transparent 10%,rgba(0,0,0,.45) 82%)}body[data-view="birthdays"] .room-set,body[data-view="events"] .room-set{transform:scale(1.12)}}
 
-  </style>
+
+    /* Ambiance sonore procédurale : aucune piste externe ni crédit nécessaire */
+    .sound-dock{position:fixed;z-index:20;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;padding:9px 11px;background:rgba(10,10,13,.9);border:1px solid #6b5945;border-radius:12px;box-shadow:0 8px 28px #000b;backdrop-filter:blur(8px)}
+    .sound-toggle{border:0;background:transparent;color:#e8d2ae;font-size:12px;font-weight:700;padding:3px;cursor:pointer}
+    .sound-dock input{width:72px;height:4px;padding:0;accent-color:#c49b6a}
+    .sound-state{font-size:9px;letter-spacing:.1em;color:#a99a85}
+    @media(max-width:520px){.sound-dock{right:9px;bottom:calc(9px + env(safe-area-inset-bottom));padding:8px}.sound-dock input{width:55px}}
+\n  </style>
 </head>
 <body data-view="upcoming">
+<div class="sound-dock" aria-label="Ambiance sonore">
+  <button class="sound-toggle" id="soundToggle" type="button">♫ Activer l'ambiance</button>
+  <span class="sound-state" id="soundState">SILENCE</span>
+  <input id="soundVolume" type="range" min="0" max="0.35" step="0.01" value="0.12" aria-label="Volume de l'ambiance">
+</div>
 <div class="fnaf-world" aria-hidden="true"><div class="fnaf-room"><div class="fnaf-backwall"></div><div class="fnaf-leftwall"></div><div class="fnaf-rightwall"></div><div class="fnaf-floor"></div><div class="fnaf-door left"></div><div class="fnaf-door right"></div><div class="fnaf-light"></div></div></div>
 <div class="room-set" aria-hidden="true"><div class="ceiling"></div><div class="rear"></div><div class="side left"></div><div class="side right"></div><div class="fluorescent"></div><div class="poster">CE SOIR<b>SHOW</b>TIME !</div><div class="clock"></div><div class="floor"></div><div class="desk"></div><div class="fan"></div><div class="cup"></div><div class="paper"></div></div>
 <div class="wrap">
@@ -353,7 +365,65 @@ function checkReminders(){if(!('Notification'in window)||Notification.permission
 $('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('Notifications non prises en charge par ce navigateur.');return}const p=await Notification.requestPermission();$('notifyStatus').textContent=p==='granted'?'Notifications autorisées. Garde à l’esprit que les rappels sont vérifiés lorsque l’application est ouverte.':'Autorisation non accordée.';checkReminders()};
 $('testNotify').onclick=()=>{if('Notification'in window&&Notification.permission==='granted')new Notification('Mes Dates',{body:'Les notifications fonctionnent !'});else alert('Active d’abord les notifications.')};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-render();showTab('home');checkReminders();setInterval(checkReminders,60000);
+
+/* Ambiances originales générées en temps réel avec Web Audio API.
+   birthdays = boîte à musique inquiétante ; events = ventilation et bourdons du bureau. */
+let audioCtx=null, masterGain=null, ambienceTimer=null, ambienceNodes=[];
+let ambienceOn=false, currentAmbience='';
+function audioNode(node){ambienceNodes.push(node);return node}
+function stopAmbience(){if(ambienceTimer){clearInterval(ambienceTimer);ambienceTimer=null}ambienceNodes.forEach(n=>{try{n.stop?.()}catch{};try{n.disconnect?.()}catch{}});ambienceNodes=[]}
+function tone(freq,type,gain,detune=0){
+ const osc=audioNode(audioCtx.createOscillator()),g=audioNode(audioCtx.createGain());
+ osc.type=type;osc.frequency.value=freq;osc.detune.value=detune;g.gain.value=gain;
+ osc.connect(g);g.connect(masterGain);osc.start();return {osc,g};
+}
+function noiseBed(gain,frequency){
+ const length=audioCtx.sampleRate*2,buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate),data=buffer.getChannelData(0);
+ let last=0;for(let i=0;i<length;i++){last=(last*.97)+(Math.random()*.06-.03);data[i]=last}
+ const src=audioNode(audioCtx.createBufferSource()),filter=audioNode(audioCtx.createBiquadFilter()),g=audioNode(audioCtx.createGain());
+ src.buffer=buffer;src.loop=true;filter.type='lowpass';filter.frequency.value=frequency;g.gain.value=gain;
+ src.connect(filter);filter.connect(g);g.connect(masterGain);src.start();return src;
+}
+function makePartyAmbience(){
+ noiseBed(.16,520);
+ tone(55,'sine',.10);tone(82,'triangle',.035,4);
+ const notes=[392,466.16,523.25,349.23,415.3,311.13,466.16,370];
+ let i=0;
+ const play=()=>{const f=notes[i++%notes.length],o=audioNode(audioCtx.createOscillator()),g=audioNode(audioCtx.createGain());
+ o.type='sine';o.frequency.value=f;o.detune.value=(Math.random()-.5)*13;g.gain.setValueAtTime(.0001,audioCtx.currentTime);
+ g.gain.exponentialRampToValueAtTime(.022,audioCtx.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+2.6);
+ o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+2.7)};
+ play();ambienceTimer=setInterval(play,1850);
+}
+function makeOfficeAmbience(){
+ noiseBed(.23,210);tone(43,'sine',.13);tone(59,'triangle',.025,-7);
+ const pulse=()=>{const o=audioNode(audioCtx.createOscillator()),g=audioNode(audioCtx.createGain());
+ o.type='triangle';o.frequency.setValueAtTime(115,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(48,audioCtx.currentTime+1.1);
+ g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.2);
+ o.connect(g);g.connect(masterGain);o.start();o.stop(audioCtx.currentTime+1.25)};
+ ambienceTimer=setInterval(()=>{if(Math.random()>.35)pulse()},3900);
+}
+function setAmbienceRoom(){
+ if(!ambienceOn||!audioCtx)return;
+ const room=document.body.dataset.view;
+ const kind=room==='birthdays'?'party':'office';
+ if(kind===currentAmbience)return;
+ stopAmbience();currentAmbience=kind;
+ if(kind==='party')makePartyAmbience();else makeOfficeAmbience();
+}
+async function toggleAmbience(){
+ try{
+  if(!audioCtx){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx){$('soundState').textContent='NON DISPONIBLE';return}
+   audioCtx=new Ctx();masterGain=audioCtx.createGain();masterGain.gain.value=Number($('soundVolume').value);masterGain.connect(audioCtx.destination)}
+  if(ambienceOn){ambienceOn=false;stopAmbience();currentAmbience='';$('soundToggle').textContent="♫ Activer l'ambiance";$('soundState').textContent='SILENCE';return}
+  await audioCtx.resume();ambienceOn=true;setAmbienceRoom();$('soundToggle').textContent='Ⅱ Couper le son';$('soundState').textContent='AMBIANCE ON';
+ }catch(e){$('soundState').textContent='AUDIO BLOQUÉ'}
+}
+$('soundToggle').addEventListener('click',toggleAmbience);
+$('soundVolume').addEventListener('input',e=>{if(masterGain)masterGain.gain.setTargetAtTime(Number(e.target.value),audioCtx.currentTime,.05)});
+const originalShowTab=showTab;
+showTab=function(tab){originalShowTab(tab);setAmbienceRoom()};
+\nrender();showTab('home');checkReminders();setInterval(checkReminders,60000);
 </script>
 </body>
 </html>
