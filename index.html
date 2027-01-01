@@ -191,6 +191,26 @@
     @media(max-width:520px){.lobby-door{width:29%;min-height:190px}.door-birthday{left:20%}.door-events{right:20%}.room-set .poster{left:5%;top:24%;transform:scale(.78) rotate(-5deg)}.room-set .clock{right:6%;transform:scale(.8)}.room-set .desk{width:88%;bottom:6%}.room-set .fan{bottom:20%}.lobby-stage{height:460px}}
 
     @media(min-width:620px){.cards{grid-template-columns:1fr 1fr}.item{min-width:0}}
+  
+    /* Décors illustrés haute définition : deux salles distinctes inspirées des références fournies */
+    .room-set{z-index:0;inset:0;background-color:#08090b;background-position:center center;background-size:cover;background-repeat:no-repeat;transform:scale(1.035);transition:background-image .5s,transform 1.1s cubic-bezier(.16,.8,.2,1);isolation:isolate}
+    .room-set>*{display:none!important}
+    .room-set:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.24),transparent 25%,transparent 68%,rgba(0,0,0,.72)),radial-gradient(ellipse at 50% 45%,transparent 22%,rgba(0,0,0,.32) 70%,rgba(0,0,0,.8) 120%);box-shadow:inset 0 0 100px 35px #000}
+    .room-set:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.32) 4px 5px),linear-gradient(90deg,rgba(0,0,0,.3),transparent 18%,transparent 82%,rgba(0,0,0,.35));mix-blend-mode:multiply}
+    body[data-view="birthdays"] .room-set{background-image:url("./assets/party-room.svg");background-position:center 48%;transform:scale(1.06)}
+    body[data-view="events"] .room-set{background-image:url("./assets/security-office.svg");background-position:center 48%;transform:scale(1.08)}
+    body[data-view="settings"] .room-set{background-image:url("./assets/security-office.svg");background-position:center 48%;filter:sepia(.32) brightness(.65)}
+    body[data-view="upcoming"] .room-set{background-image:url("./assets/security-office.svg");background-position:center 48%;filter:brightness(.7)}
+    body:not([data-view="home"]) .room-set{opacity:1}
+    body[data-view="home"] .room-set{opacity:0;transform:scale(1.18)}
+    body:not([data-view="home"]) .wrap{z-index:2}
+    body:not([data-view="home"]) .room-topbar{background:linear-gradient(90deg,rgba(5,6,8,.9),rgba(5,6,8,.2));padding:12px;border:1px solid rgba(190,160,120,.16);box-shadow:0 6px 24px #0008}
+    body:not([data-view="home"]) main{background:linear-gradient(145deg,rgba(12,12,14,.91),rgba(5,6,8,.94));border:1px solid rgba(180,150,115,.32);box-shadow:0 24px 70px #000b,inset 0 0 40px #0008;backdrop-filter:blur(3px)}
+    body[data-view="birthdays"] main:before{color:#e1c59a;text-shadow:0 2px 8px #000}
+    body[data-view="events"] main:before{color:#b4c6bd;text-shadow:0 2px 8px #000}
+    .back-button{box-shadow:0 4px 18px #0009}
+    @media(max-width:520px){.room-set{background-position:center center}.room-set:before{background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 20%,rgba(0,0,0,.12) 55%,rgba(0,0,0,.76)),radial-gradient(ellipse at 50% 48%,transparent 10%,rgba(0,0,0,.45) 82%)}body[data-view="birthdays"] .room-set,body[data-view="events"] .room-set{transform:scale(1.12)}}
+
   </style>
 </head>
 <body data-view="upcoming">
