@@ -31,10 +31,43 @@
     .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.hide{display:none!important}
     .toolbar{display:flex;gap:8px;margin-bottom:12px}.toolbar input{flex:1}.iconbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 10px}
     footer{text-align:center;color:#747d92;font-size:10px;margin:26px 0 0}
+
+    /* Univers FNAF : pièce en perspective et caméra animée */
+    body{perspective:1100px;perspective-origin:50% 42%;overflow-x:hidden;background:#08090d}
+    body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 50% 28%,rgba(121,87,54,.22),transparent 42%),linear-gradient(180deg,#090a10 0%,#17120f 52%,#090a0d 100%)}
+    body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.2;background-image:repeating-linear-gradient(90deg,transparent 0 74px,rgba(218,175,111,.08) 75px 76px),repeating-linear-gradient(0deg,transparent 0 74px,rgba(218,175,111,.05) 75px 76px);mask-image:linear-gradient(to bottom,transparent,#000 30%,#000)}
+    .fnaf-world{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;perspective:900px;perspective-origin:50% 48%}
+    .fnaf-room{position:absolute;inset:-12%;transform-style:preserve-3d;transform:translateZ(-180px) scale(1.2);transition:transform 1.15s cubic-bezier(.2,.75,.2,1),filter 1s}
+    .fnaf-backwall{position:absolute;left:13%;right:13%;top:4%;height:76%;border:2px solid rgba(164,117,69,.15);background:linear-gradient(180deg,rgba(42,31,25,.52),rgba(12,13,17,.88));box-shadow:inset 0 0 90px #000;transform:translateZ(-240px)}
+    .fnaf-backwall::before{content:"";position:absolute;left:8%;right:8%;top:13%;height:17%;border-block:3px solid rgba(180,135,80,.2);background:repeating-linear-gradient(90deg,#211b1b 0 42px,#493322 43px 46px,#211b1b 47px 88px);opacity:.7}
+    .fnaf-leftwall,.fnaf-rightwall{position:absolute;top:3%;height:78%;width:48%;background:linear-gradient(90deg,#090b10,#30231a 55%,#111016);border:1px solid rgba(190,140,80,.13);box-shadow:inset 0 0 80px #000}
+    .fnaf-leftwall{left:-15%;transform-origin:right center;transform:rotateY(64deg) translateZ(-90px)}
+    .fnaf-rightwall{right:-15%;transform-origin:left center;transform:rotateY(-64deg) translateZ(-90px)}
+    .fnaf-floor{position:absolute;left:3%;right:3%;bottom:-34%;height:72%;transform:rotateX(76deg);transform-origin:top center;background:repeating-linear-gradient(90deg,rgba(130,92,58,.15) 0 2px,transparent 2px 90px),repeating-linear-gradient(0deg,#171316 0 58px,#30231d 59px 62px);box-shadow:0 -20px 70px #000}
+    .fnaf-door{position:absolute;top:24%;width:13%;height:42%;border:7px solid #211b19;background:linear-gradient(90deg,#08090c,#29211b 50%,#08090c);box-shadow:0 0 0 2px rgba(173,125,70,.15),inset 0 0 24px #000}
+    .fnaf-door.left{left:18%;transform:translateZ(-80px)}.fnaf-door.right{right:18%;transform:translateZ(-80px)}
+    .fnaf-light{position:absolute;top:9%;left:50%;width:28%;height:3px;transform:translateX(-50%);background:#c49a5d;box-shadow:0 0 22px 8px rgba(196,154,93,.22)}
+    .wrap{position:relative;z-index:1;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.75,.2,1);transform:translateZ(0)}
+    .hero,.stat,.item,.panel{box-shadow:0 14px 36px rgba(0,0,0,.24);backface-visibility:hidden}
+    .hero{background:linear-gradient(135deg,rgba(55,37,29,.94),rgba(25,27,36,.96) 72%);border-color:#59402e}
+    .stat,.item,.panel{background:rgba(22,22,27,.91);backdrop-filter:blur(8px)}
+    .tab{transition:transform .35s,background .25s,box-shadow .35s}
+    .tab.active{box-shadow:0 5px 22px rgba(195,153,92,.2);transform:translateY(-2px)}
+    .btn{transition:transform .2s,filter .2s}.btn:active{transform:translateY(2px) scale(.98)}
+    body[data-view="birthdays"] .fnaf-room{transform:translateZ(-80px) scale(1.32) rotateY(-5deg)}
+    body[data-view="events"] .fnaf-room{transform:translateZ(-65px) scale(1.34) rotateY(5deg)}
+    body[data-view="settings"] .fnaf-room{transform:translateZ(-280px) scale(1.08) rotateX(2deg)}
+    body[data-view="upcoming"] .fnaf-room{transform:translateZ(-180px) scale(1.2)}
+    body[data-view="birthdays"] .wrap{transform:translateZ(28px) rotateY(-1deg)}
+    body[data-view="events"] .wrap{transform:translateZ(34px) rotateY(1deg)}
+    body[data-view="settings"] .wrap{transform:translateZ(-18px) scale(.985)}
+    @media(prefers-reduced-motion:reduce){.fnaf-room,.wrap,.tab,.btn{transition:none!important}}
+
     @media(min-width:620px){.cards{grid-template-columns:1fr 1fr}.item{min-width:0}}
   </style>
 </head>
-<body>
+<body data-view="upcoming">
+<div class="fnaf-world" aria-hidden="true"><div class="fnaf-room"><div class="fnaf-backwall"></div><div class="fnaf-leftwall"></div><div class="fnaf-rightwall"></div><div class="fnaf-floor"></div><div class="fnaf-door left"></div><div class="fnaf-door right"></div><div class="fnaf-light"></div></div></div>
 <div class="wrap">
   <header>
     <div><div class="eyebrow">Ton calendrier personnel</div><h1>Mes Dates</h1><div class="sub" id="todayLine"></div></div>
@@ -140,7 +173,7 @@ function render(){
  const q=$('search').value.toLowerCase();renderList('upcomingList',sorted.filter(e=>e.name.toLowerCase().includes(q)||String(e.note||'').toLowerCase().includes(q)));
  renderList('birthdayList',birth);renderList('eventsList',events);
 }
-function showTab(tab){activeTab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['upcoming','birthdays','events','settings'].forEach(t=>$('view-'+t).classList.toggle('hide',t!==tab));}
+function showTab(tab){document.body.dataset.view=tab;activeTab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['upcoming','birthdays','events','settings'].forEach(t=>$('view-'+t).classList.toggle('hide',t!==tab));}
 function openDialog(kind='birthday',entry=null){$('editForm').reset();$('editId').value=entry?.id||'';$('kind').value=entry?.kind||kind;$('name').value=entry?.name||'';$('date').value=entry?.date||'';$('birthYear').value=entry?.birthYear||'';$('note').value=entry?.note||'';$('remind').value=entry?.remind||'30,7,1,0';$('dialogTitle').textContent=entry?'Modifier la date':'Ajouter une date';$('deleteBtn').classList.toggle('hide',!entry);$('yearWrap').classList.toggle('hide',$('kind').value!=='birthday');$('editDialog').showModal()}
 function editEntry(id){const e=entries.find(x=>x.id===id);if(e)openDialog(e.kind,e)}
 window.editEntry=editEntry;
