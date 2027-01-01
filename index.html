@@ -63,6 +63,63 @@
     body[data-view="settings"] .wrap{transform:translateZ(-18px) scale(.985)}
     @media(prefers-reduced-motion:reduce){.fnaf-room,.wrap,.tab,.btn{transition:none!important}}
 
+
+    /* Navigation immersive : hall principal et pièces indépendantes */
+    body{background:#08090d;overflow-x:hidden}
+    .wrap{max-width:980px;padding:env(safe-area-inset-top) 18px calc(42px + env(safe-area-inset-bottom))}
+    header,.hero,.stats{transition:opacity .45s,transform .7s}
+    .tabs{display:none!important}
+    .lobby{margin:8px 0 24px}
+    .lobby-heading{text-align:center;margin:12px auto 18px;max-width:620px}
+    .lobby-heading h2{font-size:clamp(23px,5vw,34px);letter-spacing:-.04em;margin:8px 0}
+    .lobby-heading p{color:#a7a0a0;font-size:13px;margin:0}
+    .lobby-stage{height:clamp(390px,66vh,570px);min-height:390px;position:relative;overflow:hidden;isolation:isolate;perspective:1000px;background:#09090d;border:1px solid #342a26;border-radius:20px;box-shadow:0 24px 70px #000b,inset 0 0 70px #000}
+    .lobby-backwall{position:absolute;z-index:-1;left:13%;right:13%;top:0;height:76%;background:linear-gradient(180deg,#34251f,#171316 72%,#0b0b0e);border-inline:7px solid #100e10;box-shadow:inset 0 0 90px #000}
+    .lobby-backwall:before{content:"";position:absolute;left:8%;right:8%;top:12%;height:4px;background:#b88b54;box-shadow:0 0 18px #b88b5480}
+    .stage-sign{position:absolute;top:20%;left:50%;transform:translateX(-50%);border:2px solid #8e6a42;padding:9px 18px;color:#d9bd8c;letter-spacing:.2em;font-size:10px;background:#201916;box-shadow:0 0 25px #000}
+    .stage-curtain{position:absolute;left:23%;right:23%;top:36%;height:36%;background:repeating-linear-gradient(90deg,#24131b 0 24px,#45202b 25px 48px);border:8px solid #171012;box-shadow:inset 0 0 40px #000}
+    .stage-shadow{position:absolute;bottom:0;left:35%;right:35%;height:30%;background:radial-gradient(ellipse,#000 0,transparent 70%)}
+    .lobby-leftwall,.lobby-rightwall{position:absolute;z-index:-1;top:0;bottom:17%;width:30%;background:linear-gradient(90deg,#08090c,#32241e 55%,#111015);border:1px solid #38291f}
+    .lobby-leftwall{left:-8%;transform:perspective(500px) rotateY(18deg);transform-origin:right}
+    .lobby-rightwall{right:-8%;transform:perspective(500px) rotateY(-18deg);transform-origin:left}
+    .wall-poster{position:absolute;top:18%;right:12%;padding:12px 9px;background:#b6a17b;color:#261d18;text-align:center;font-size:9px;line-height:1.8;transform:rotate(-5deg);box-shadow:3px 5px 10px #000}
+    .wall-poster b{font-size:15px}.poster-right{left:12%;right:auto;transform:rotate(5deg);background:#8c383b;color:#f5d6b7}
+    .lobby-floor{position:absolute;z-index:-1;left:-10%;right:-10%;bottom:-28%;height:58%;transform:perspective(400px) rotateX(58deg);transform-origin:top;background:repeating-conic-gradient(#282329 0 25%,#151419 0 50%) 0 0/76px 76px;border-top:5px solid #08080a;box-shadow:0 -15px 50px #000}
+    .lobby-ceiling-light{position:absolute;top:7%;left:50%;width:25%;height:3px;transform:translateX(-50%);background:#e4b66d;box-shadow:0 0 28px 10px #dca85c55}
+    .lobby-door{position:absolute;top:39%;width:27%;min-height:190px;padding:17px 13px 13px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:7px solid #211a17;outline:1px solid #806044;background:linear-gradient(145deg,#17171a,#08090c 70%);box-shadow:inset 0 0 35px #000,0 8px 22px #000;transform:perspective(500px) rotateY(4deg)}
+    .door-birthday{left:18%}.door-events{right:18%;transform:perspective(500px) rotateY(-4deg)}
+    .lobby-door:before{content:"";position:absolute;inset:7px;border:1px solid #6c5137;pointer-events:none}
+    .lobby-door>span{font-size:10px;color:#c39b69;letter-spacing:.2em}
+    .lobby-door>b{font-size:clamp(12px,2.4vw,17px);letter-spacing:.09em;color:#eee0c7}
+    .lobby-door>small{font-size:10px;color:#9c9290}
+    .enter-room{margin-top:7px;border:1px solid #9a7047;background:#33231d;color:#f5d8aa;padding:9px 13px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 0 15px #b47d3430}
+    .enter-room span{padding-left:8px}
+    .lobby-console{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);width:170px;height:40px;border:2px solid #39302b;background:linear-gradient(#292321,#0b0b0e);display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 8px 18px #000}
+    .lobby-console i{width:7px;height:7px;border-radius:50%;background:#c7433c;box-shadow:0 0 9px currentColor}.lobby-console i:nth-child(2){background:#d5a74d}.lobby-console i:nth-child(3){background:#638d69}.lobby-console small{font-size:8px;color:#a89c8d;letter-spacing:.12em}
+    .lobby-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .lobby-utility{display:grid;grid-template-columns:35px 1fr;column-gap:9px;text-align:left;align-items:center;padding:13px;background:#171518;border:1px solid #39302d;border-radius:12px;color:#eee}
+    .lobby-utility>span{grid-row:span 2;color:#c49b6a;font-size:22px;text-align:center}
+    .lobby-utility b{font-size:12px}.lobby-utility small{font-size:10px;color:#9b9290}
+    .room-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 15px;padding:10px 0;border-bottom:1px solid #3b302b}
+    .back-button{border:1px solid #74543b;background:#211a18;color:#f1d5ae;border-radius:9px;padding:10px 13px;font-weight:700;font-size:12px}
+    .room-indicator{font-size:9px;letter-spacing:.15em;color:#a88b69}
+    body[data-view="home"] .hero,body[data-view="home"] .stats{display:block}
+    body[data-view="home"] main,body[data-view="home"] .room-topbar{display:none}
+    body:not([data-view="home"]) .hero,body:not([data-view="home"]) .stats,body:not([data-view="home"]) #lobby{display:none}
+    body:not([data-view="home"]) .wrap{max-width:850px;animation:room-arrive .8s cubic-bezier(.16,.8,.2,1) both}
+    body[data-view="birthdays"]{background:radial-gradient(ellipse at 50% 20%,#3b2029,#100c11 60%,#050609)}
+    body[data-view="birthdays"] main{background:linear-gradient(145deg,#21151c,#0d0e13 60%);border:1px solid #55313a;border-radius:18px;padding:18px;box-shadow:0 20px 70px #000b,inset 0 0 55px #000}
+    body[data-view="birthdays"] main:before{content:"✦  SALLE DES FÊTES  ✦";display:block;text-align:center;letter-spacing:.22em;font-size:10px;color:#d9a8a0;padding:5px 0 20px}
+    body[data-view="events"]{background:radial-gradient(ellipse at 50% 20%,#1d3034,#090e12 60%,#040608)}
+    body[data-view="events"] main{background:linear-gradient(145deg,#142126,#0b1015 60%);border:1px solid #31515a;border-radius:18px;padding:18px;box-shadow:0 20px 70px #000b,inset 0 0 55px #000}
+    body[data-view="events"] main:before{content:"◉  BUREAU DE SÉCURITÉ  ·  CAM 03";display:block;text-align:center;letter-spacing:.2em;font-size:10px;color:#9bc4c1;padding:5px 0 20px}
+    body[data-view="settings"]{background:radial-gradient(ellipse at 50% 20%,#30291d,#0e0e10 60%,#050505)}
+    body[data-view="settings"] main{background:linear-gradient(145deg,#211d16,#0d0e12);border:1px solid #57452d;border-radius:18px;padding:18px}
+    body[data-view="upcoming"] main{background:linear-gradient(145deg,#1c1b22,#0c0d12);border:1px solid #39343e;border-radius:18px;padding:18px}
+    @keyframes room-arrive{0%{opacity:0;transform:scale(.62) translateY(28px);filter:blur(8px)}65%{opacity:1;filter:blur(0)}100%{transform:scale(1);opacity:1}}
+    @media(max-width:520px){.lobby-stage{height:440px}.lobby-door{top:39%;width:35%;min-height:174px;padding:12px 6px}.door-birthday{left:10%}.door-events{right:10%}.lobby-bottom{grid-template-columns:1fr}.stage-curtain{left:18%;right:18%}.lobby-console{bottom:8%}}
+    @media(prefers-reduced-motion:reduce){.lobby-stage,.lobby-door,.wrap{animation:none!important;transition:none!important}}
+
     @media(min-width:620px){.cards{grid-template-columns:1fr 1fr}.item{min-width:0}}
   </style>
 </head>
@@ -83,13 +140,23 @@
     <div class="stat"><b id="eventCount">0</b><span>Événements</span></div>
     <div class="stat"><b id="soonCount">0</b><span>Dans les 30 jours</span></div>
   </div>
-  <nav class="tabs">
-    <button class="tab active" data-tab="upcoming">À venir</button>
-    <button class="tab" data-tab="birthdays">Anniversaires</button>
-    <button class="tab" data-tab="events">Événements</button>
-    <button class="tab" data-tab="settings">Réglages & sauvegarde</button>
-  </nav>
-
+  <section id="lobby" class="lobby">
+    <div class="lobby-heading"><span class="eyebrow">Freddy Fazbear's · Archives de nuit</span><h2>Que souhaitez-vous consulter ?</h2><p>Choisissez une porte. Chaque espace possède son propre bureau.</p></div>
+    <div class="lobby-stage" aria-label="Hall principal du bâtiment">
+      <div class="lobby-backwall"><div class="stage-sign">EMPLOYÉ DU MOIS</div><div class="stage-curtain"></div><div class="stage-shadow"></div></div>
+      <div class="lobby-leftwall"><span class="wall-poster">CE SOIR<br><b>SHOWTIME</b><br>20:00</span></div>
+      <div class="lobby-rightwall"><span class="wall-poster poster-right">SOURIEZ !<br><b>:) </b><br>ON VOUS OBSERVE</span></div>
+      <div class="lobby-floor"></div><div class="lobby-ceiling-light"></div>
+      <div class="lobby-door door-birthday"><span>01</span><b>ANNIVERSAIRES</b><small>La salle des fêtes</small><button class="enter-room" data-enter="birthdays">Entrer <span>→</span></button></div>
+      <div class="lobby-door door-events"><span>02</span><b>ÉVÉNEMENTS</b><small>Le bureau de sécurité</small><button class="enter-room" data-enter="events">Entrer <span>→</span></button></div>
+      <div class="lobby-console"><i></i><i></i><i></i><small>CAM 01 · HALL</small></div>
+    </div>
+    <div class="lobby-bottom">
+      <button class="lobby-utility" data-enter="upcoming"><span>▣</span><b>Calendrier général</b><small>Toutes les prochaines dates</small></button>
+      <button class="lobby-utility" data-enter="settings"><span>⚙</span><b>Réglages & sauvegarde</b><small>Notifications et données</small></button>
+    </div>
+  </section>
+  <div class="room-topbar hide" id="roomTopbar"><button class="back-button" id="backHome">← Retour au hall</button><div class="room-indicator" id="roomIndicator">CAM 02 · ARCHIVES</div></div>
   <main>
     <section id="view-upcoming">
       <div class="sectionhead"><h2>Prochaines dates</h2><button class="btn" id="addBtn">＋ Ajouter</button></div>
@@ -150,7 +217,7 @@
 <script>
 const KEY='mes-dates-v1';
 let entries=load();
-let activeTab='upcoming';
+let activeTab='home';
 const $=id=>document.getElementById(id);
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
 function save(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
@@ -173,7 +240,7 @@ function render(){
  const q=$('search').value.toLowerCase();renderList('upcomingList',sorted.filter(e=>e.name.toLowerCase().includes(q)||String(e.note||'').toLowerCase().includes(q)));
  renderList('birthdayList',birth);renderList('eventsList',events);
 }
-function showTab(tab){document.body.dataset.view=tab;activeTab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['upcoming','birthdays','events','settings'].forEach(t=>$('view-'+t).classList.toggle('hide',t!==tab));}
+function showTab(tab){document.body.dataset.view=tab;activeTab=tab;$('lobby').classList.toggle('hide',tab!=='home');$('roomTopbar').classList.toggle('hide',tab==='home');$('roomIndicator').textContent=({upcoming:'CAM 01 · CALENDRIER GÉNÉRAL',birthdays:'CAM 02 · SALLE DES FÊTES',events:'CAM 03 · BUREAU DE SÉCURITÉ',settings:'CAM 04 · LOCAL TECHNIQUE'})[tab]||'';['upcoming','birthdays','events','settings'].forEach(t=>$('view-'+t).classList.toggle('hide',t!==tab));}
 function openDialog(kind='birthday',entry=null){$('editForm').reset();$('editId').value=entry?.id||'';$('kind').value=entry?.kind||kind;$('name').value=entry?.name||'';$('date').value=entry?.date||'';$('birthYear').value=entry?.birthYear||'';$('note').value=entry?.note||'';$('remind').value=entry?.remind||'30,7,1,0';$('dialogTitle').textContent=entry?'Modifier la date':'Ajouter une date';$('deleteBtn').classList.toggle('hide',!entry);$('yearWrap').classList.toggle('hide',$('kind').value!=='birthday');$('editDialog').showModal()}
 function editEntry(id){const e=entries.find(x=>x.id===id);if(e)openDialog(e.kind,e)}
 window.editEntry=editEntry;
@@ -182,7 +249,7 @@ $('editForm').addEventListener('submit',ev=>{ev.preventDefault();const id=$('edi
 $('cancelBtn').onclick=()=>$('editDialog').close();
 $('deleteBtn').onclick=()=>{const id=$('editId').value;if(confirm('Supprimer cette date ?')){entries=entries.filter(e=>e.id!==id);$('editDialog').close();save()}};
 $('addBtn').onclick=()=>openDialog();$('addBirthdayBtn').onclick=()=>openDialog('birthday');$('addEventBtn').onclick=()=>openDialog('event');
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll('[data-enter]').forEach(b=>b.onclick=()=>showTab(b.dataset.enter));$('backHome').onclick=()=>showTab('home');
 $('search').oninput=render;$('clearSearch').onclick=()=>{$('search').value='';render()};
 $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Mes Dates',version:1,exportedAt:new Date().toISOString(),entries},null,2)],{type:'application/json'});download(blob,'mes-dates-sauvegarde.json')};
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
@@ -195,7 +262,7 @@ function checkReminders(){if(!('Notification'in window)||Notification.permission
 $('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('Notifications non prises en charge par ce navigateur.');return}const p=await Notification.requestPermission();$('notifyStatus').textContent=p==='granted'?'Notifications autorisées. Garde à l’esprit que les rappels sont vérifiés lorsque l’application est ouverte.':'Autorisation non accordée.';checkReminders()};
 $('testNotify').onclick=()=>{if('Notification'in window&&Notification.permission==='granted')new Notification('Mes Dates',{body:'Les notifications fonctionnent !'});else alert('Active d’abord les notifications.')};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-render();checkReminders();setInterval(checkReminders,60000);
+render();showTab('home');checkReminders();setInterval(checkReminders,60000);
 </script>
 </body>
 </html>
